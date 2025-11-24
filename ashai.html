@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roker AI presenting 
+       Ashwanth, Mahashwin, Kamaleswar</title>
+<style>
+  body,html{margin:0;padding:0;overflow:hidden;height:100%;background:#000}
+  #cosmic{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;background:radial-gradient(circle at center,#120038 0%,#000 70%);pointer-events:none}
+  canvas{position:absolute;top:0;left:0;pointer-events:none}
+  #logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:bold 80px 'Arial Black';color:#ff0066;text-shadow:0 0 40px #ff0066;opacity:0;letter-spacing:10px;white-space:nowrap;
+    animation:glitch 3s forwards,pulse 2s infinite 3s}
+  @keyframes glitch{0%{opacity:0;text-shadow:5px 0 #0ff,-5px 0 #f0f}20%{opacity:1}25%{text-shadow:5px 0 #0ff,-5px 0 #f0f;transform:translate(-50%,-50%) translate(10px,-10px)}30%{transform:translate(-50%,-50%) translate(-10px,10px)}80%{opacity:1;text-shadow:0 0 50px #ff0066}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
+  @keyframes pulse{0%,100%{text-shadow:0 0 40px #ff0066}50%{text-shadow:0 0 80px #ff00ff}}
+
+  #app{position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0022;color:#ff0066;text-align:center;padding:5vh 0;font-family:'Courier New',monospace;opacity:0;transition:opacity 2s;overflow-y:auto}
+  h1{font-size:4em;margin:0;text-shadow:0 0 20px #ff0066}
+  textarea{width:90%;max-width:700px;height:180px;background:#11002a;color:#0ff;border:3px solid #ff0066;border-radius:15px;padding:20px;font-size:2em;margin:30px auto;display:block;box-shadow:0 0 30px #ff0066 inset}
+  button{padding:18px 50px;font-size:1.8em;background:#ff0066;color:#000;border:none;border-radius:50px;cursor:pointer;box-shadow:0 0 30px #ff0066;transition:.3s}
+  button:hover{background:#ff00aa;transform:scale(1.1)}
+  #result{margin:40px auto;padding:30px;max-width:90%;background:#110011;border:2px dashed #ff0066;border-radius:20px;font-size:2.2em;min-height:120px;box-shadow:0 0 40px #330011}
+  .emoji-big{font-size:5em}
+</style>
+</head>
+<body>
+
+<div id="cosmic">
+  <canvas id="particles"></canvas>
+  <div id="logo">Rokers AI</div>
+</div>
+
+<div id="app">
+  <h1>Roker AI </h1>
+  <p style="font-size:1.5em;color:#8f6de0">Type here......</p>
+  <textarea id="input" placeholder="Click here and start to spam emojis huh"></textarea><br>
+  <button onclick="detectMood()">Click here!</button>
+  <div id="result">Spamm you emoji to get perfect response </div>
+</div>
+
+<script>
+// COSMIC ANIMATION
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+canvas.width=innerWidth;canvas.height=innerHeight;
+let particles=[];
+for(let i=0;i<300;i++)particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.8,vy:(Math.random()-0.5)*0.8,size:Math.random()*3,color:['#ff0066','#00ffff','#ff00ff','#fff'][~~(Math.random()*4)]});
+function draw(){ctx.fillStyle='rgba(0,0,0,0.05)';ctx.fillRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1});}
+let t=0;function loop(){draw();if(++t<380)requestAnimationFrame(loop);else{document.getElementById('cosmic').style.display='none';document.getElementById('app').style.opacity='1';}}loop();
+
+// FULL RUDE EMOJI ENGINE
+const moodMap={
+"😀😃😄😁😆😅😂🤣🥹😇🙂🙃😉😊🥰😍🤩🥳😎🤓🤑🤗":"happy",
+"🤪😝😜🤑🥴🤯😵‍💫😵🌪️🔥💥🤡":"chaotic",
+"😘😗😙😚🥰😍🤤💕❤️🧡💛💚💙💜🤎🖤♥️❣️💌💖💞💓💗💘💝💟😽😏🍆🍑💦🥵🌭🍌🍒":"Love",
+"😞😟😤😢😭😦😧😨😩😰😥😓😔😕🙁☹️💔😿😖😣😫🥺🖤⚰️💀":"depressed",
+"😡🤬😤😠👊💢🤦‍♂️🤦‍♀️":"angry",
+"😱😨😰😥😓😬🙀":"anxious",
+"😑😐🤨🤔🤫🤐🫥💤😴":"dead_inside",
+"🥃🍾🍺🍻🍸🍹🍷":"drunk",
+"🖕👹👺":"evil",
+"🕵️‍♀️🕵️‍♂️🕵️‍♀️🕵️":"m",
+"👋✋🫷🫸":"x",
+"☮️✝️☪️🕉️☸️✡️🔯🪯☯️🕎☦️🛐⛎♈♉♊♋♍♌♎♏♐♑♒♓🆔":"xy",
+"🚗🚓🚕🛺🚙🛻🚌🚎🚐🚑🚒🚚🚛🚜🚘🚔🚖🚍🦽🦼🛹🛼🚲🛴🛵🏍️🏎️🚄🚅🚈🚝🚞🚃🚋🚆🚉🚊🚇🚟🚠🚡🚂🛩️🪂✈️🛫🛬💺🚁🚀🛸🛰️⛵🚤🛥️⛴️🛳️🚢":"transport",
+"🍕🍔🍟🌭🍿🧂🥓🥚🍳🧇🥞🧈🍞🥐🥨🥯🥖🫓🧀🥗🥙🥪🌮🌯🫔🥫🍖🍗🥩🍠🥟🥠🥡🍱🍘🍙🍛🍚🍜🦪🍣🍤🍥🥮🍢🧆🥘🍲🫕🍝🥣🥧🍦🍧🍨🍩🍪🎂🍰🧁🍫🍬🍭🍡🍮🍯🍼🥛🧃☕🫖🍵🧉🍶🍾🍷🍸🍹🍺🍻🥂🥃🫗🧊🥤🧋🥢🍽️🍴🥄🏺":"Snacks",
+"👩👨👨🧑👧👦🧒👶👵👴🧓👩‍🦰👨‍🦰🧑‍🦰👩‍🦱👨‍🦱🧑‍🦱👩‍🦲👨‍🦲🧑‍🦲👩‍🦳👨‍🦳🧑‍🦳👱‍♀️👱‍♂️👱👸🤴🫅👳‍♀️👳‍♂️👳👲🧔🧔‍♂️🧔‍♀️👼🤶🎅🧑‍🎄👮‍♀️👮‍♂️👮💂‍♀️💂‍♂️💂👷‍♀️👷‍♂️👷👩‍⚕️👨‍⚕️👨‍⚕️🧑‍⚕️👩‍🎓👨‍🎓🧑‍🎓👩‍🏫👨‍🏫🧑‍🏫👩‍⚖️👨‍⚖️🧑‍⚖️👩‍🌾👨‍🌾":"Human",
+};
+
+function getMood(text){
+  const emojis = text.match(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu) || [];
+  if(!emojis.length)return{mood:"no_emoji",emojis:[]};
+  let scores={};
+  emojis.forEach(e=>{for(const[g,m]of Object.entries(moodMap))if(g.includes(e))scores[m]=(scores[m]||0)+1;});
+  let top="dead_inside",max=0;
+  for(const[m,c]of Object.entries(scores))if(c>max){max=c;top=m;}
+  return{mood:top,count:max,emojis:[...new Set(emojis)]};
+}
+
+const roasts={
+  no_emoji:"😐 no emojis? you're already dead inside, just admit it",
+  dead_inside:"😐 certified empty human. even voids have more personality",
+  depressed:"😭 bro you're one sad song away from becoming a black hole",
+  angry:"🤬 calm down before you give yourself an aneurysm",
+  anxious:"😰 your anxiety could power a small city. breathe",
+  Love:"🥵 Nothing but this is Love",
+  happy:"😄 happy people are suspicious. what did you do",
+  chaotic:"🤡 absolute agent of chaos. i respect the grind",
+  drunk:"🥴 drunk emoji spam detected. drink water king",
+  evil:"Na bro im good im not angry",
+  x:"Hi, But spamm some more emojis ",
+  LGBTQ:"Nothing but that's confirmed that your a 🏳️‍🌈",
+  xy:"Nothing but we dont respond religious emojis😉",
+  transport:"These are my fav transport but im not too interested in it😊😊",
+  snacks:"I love all those snacks but spamm the next emoji lol ",
+  Human:"Uh oh i m not much interested in this humans I am an AI bro stop spamming arroung",
+
+
+};
+
+function detectMood(){
+  const {mood,count,emojis}=getMood(document.getElementById('input').value);
+  const big=emojis.slice(0,12).join("")||"👁️";
+  document.getElementById('result').innerHTML=`<div class="emoji-big">${big}</div><br>${roasts[mood]||"...what even are you"}<br><small><b>${mood.toUpperCase()}</b> • ${count} pts</small>`;
+}
+document.getElementById('input').addEventListener('input',()=>{if(document.getElementById('input').value.trim())detectMood();});
+</script>
+</body>
+</html>
